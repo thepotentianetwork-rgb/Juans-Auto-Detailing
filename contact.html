@@ -4,19 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VZV4ZPFCZT"></script>
+<!-- Google tag (gtag.js) — deferred until load/idle or first interaction -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-VZV4ZPFCZT');
+  (function(){
+    var done=false;
+    function loadGtag(){ if(done) return; done=true;
+      var s=document.createElement('script'); s.async=true;
+      s.src='https://www.googletagmanager.com/gtag/js?id=G-VZV4ZPFCZT';
+      document.head.appendChild(s);
+    }
+    ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){ addEventListener(e, loadGtag, {once:true, passive:true}); });
+    addEventListener('load', function(){ (window.requestIdleCallback||function(f){setTimeout(f,3000)})(loadGtag, {timeout:5000}); });
+  })();
 </script>
 
 <title>Contact & Book — Juan's Auto Detailing</title>
 <meta name="description" content="Book auto detailing in Tremonton, UT. Serving Box Elder County, Cache Valley, Weber & Davis County, and Franklin County, ID. Drop-off or mobile.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap"></noscript>
 <style>
   :root {
     --black: #080808;
@@ -669,7 +682,7 @@
 <body>
 
 <nav>
-  <a href="index.html" class="logo"><img src="logo.png" alt="Juan's Auto Detailing Logo" class="logo-img"></a>
+  <a href="index.html" class="logo"><img src="logo.webp" alt="Juan's Auto Detailing Logo" class="logo-img" width="78" height="52"></a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
@@ -754,7 +767,7 @@
 <p class="service-area-note">Serving Tremonton · Brigham City · Ogden · Logan · Perry · Layton · Preston</p>
 
 <footer>
-  <div class="footer-logo"><img src="logo.png" alt="Juan's Auto Detailing" class="footer-logo-img"></div>
+  <div class="footer-logo"><img src="logo.webp" alt="Juan's Auto Detailing" class="footer-logo-img" width="48" height="32" loading="lazy" decoding="async"></div>
   <ul class="footer-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>

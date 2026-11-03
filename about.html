@@ -4,20 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VZV4ZPFCZT"></script>
+<!-- Google tag (gtag.js) — deferred until load/idle or first interaction -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-VZV4ZPFCZT');
+  (function(){
+    var done=false;
+    function loadGtag(){ if(done) return; done=true;
+      var s=document.createElement('script'); s.async=true;
+      s.src='https://www.googletagmanager.com/gtag/js?id=G-VZV4ZPFCZT';
+      document.head.appendChild(s);
+    }
+    ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){ addEventListener(e, loadGtag, {once:true, passive:true}); });
+    addEventListener('load', function(){ (window.requestIdleCallback||function(f){setTimeout(f,3000)})(loadGtag, {timeout:5000}); });
+  })();
 </script>
 
 <title>About Us — Juan's Auto Detailing</title>
 <meta name="description" content="Juan's Auto Detailing — based in Tremonton, UT for 4+ years, serving Box Elder County, Cache Valley, Weber County & Franklin County, ID.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap"></noscript>
 <style>
   :root {
     --black: #080808;
@@ -303,8 +316,7 @@
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: 24px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.2s forwards;
+    animation: fadeUp 0.6s 0.2s both;
   }
 
   .hero-title {
@@ -315,8 +327,7 @@
     letter-spacing: -0.01em;
     text-transform: uppercase;
     color: var(--white);
-    opacity: 0;
-    animation: fadeUp 0.8s 0.4s forwards;
+    animation: fadeUp 0.6s 0.4s both;
   }
   .hero-title em {
     font-style: normal;
@@ -330,8 +341,7 @@
     font-size: 16px;
     line-height: 1.7;
     color: var(--muted);
-    opacity: 0;
-    animation: fadeUp 0.8s 0.6s forwards;
+    animation: fadeUp 0.6s 0.6s both;
   }
 
   .hero-actions {
@@ -339,8 +349,7 @@
     display: flex;
     align-items: center;
     gap: 32px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.8s forwards;
+    animation: fadeUp 0.6s 0.8s both;
   }
 
   .btn-primary {
@@ -446,8 +455,8 @@
   }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { transform: translateY(16px); }
+    to { transform: translateY(0); }
   }
   @keyframes fadeIn {
     from { opacity: 0; }
@@ -1287,7 +1296,7 @@
 <div class="cursor-ring" id="cursorRing"></div>
 
 <nav id="nav" class="scrolled">
-  <a href="index.html" class="logo"><img src="logo.png" alt="Juan's Auto Detailing Logo" class="logo-img"></a>
+  <a href="index.html" class="logo"><img src="logo.webp" alt="Juan's Auto Detailing Logo" class="logo-img" width="78" height="52"></a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html" style="color:var(--gold);">About</a></li>
@@ -1509,7 +1518,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo"><img src="logo.png" alt="Juan's Auto Detailing" class="footer-logo-img"></div>
+  <div class="footer-logo"><img src="logo.webp" alt="Juan's Auto Detailing" class="footer-logo-img" width="48" height="32" loading="lazy" decoding="async"></div>
   <ul class="footer-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>

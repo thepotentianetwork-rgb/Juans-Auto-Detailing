@@ -4,20 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VZV4ZPFCZT"></script>
+<!-- Google tag (gtag.js) — deferred until load/idle or first interaction -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-VZV4ZPFCZT');
+  (function(){
+    var done=false;
+    function loadGtag(){ if(done) return; done=true;
+      var s=document.createElement('script'); s.async=true;
+      s.src='https://www.googletagmanager.com/gtag/js?id=G-VZV4ZPFCZT';
+      document.head.appendChild(s);
+    }
+    ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){ addEventListener(e, loadGtag, {once:true, passive:true}); });
+    addEventListener('load', function(){ (window.requestIdleCallback||function(f){setTimeout(f,3000)})(loadGtag, {timeout:5000}); });
+  })();
 </script>
 
+<link rel="preload" as="image" href="hero-door-jamb-1280.webp" imagesrcset="hero-door-jamb-800.webp 800w, hero-door-jamb-1280.webp 1280w, auto-detailing-door-jamb-box-elder-county.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <title>Juan's Auto Detailing — Tremonton, UT</title>
 <meta name="description" content="Auto detailing in Tremonton, UT serving Box Elder County, Cache Valley & Weber County. Drop-off or mobile. Packages from $165.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&amp;family=Barlow:wght@300;400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap"></noscript>
 <style>
   :root {
     --black: #080808;
@@ -292,6 +306,10 @@
     animation: heroZoom 16s ease-in-out infinite alternate;
   }
   .hero-slide.active { opacity: 1; }
+  .hero-slide--first { opacity: 1; transition: none; }
+  .hero-slide--first:not(.active) { opacity: 0; transition: opacity 2.5s ease; }
+  .hero-first-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  @media (max-width: 900px) { .hero-first-img { object-position: center 55%; } }
   @keyframes heroZoom {
     0%   { transform: scale(1); }
     100% { transform: scale(1.08); }
@@ -500,8 +518,7 @@
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: 16px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.2s forwards;
+    animation: fadeUp 0.6s 0.2s both;
   }
 
   .hero-title {
@@ -512,8 +529,7 @@
     letter-spacing: -0.01em;
     text-transform: uppercase;
     color: var(--white);
-    opacity: 0;
-    animation: fadeUp 0.8s 0.4s forwards;
+    animation: fadeUp 0.6s 0.4s both;
   }
   .hero-title em {
     font-style: normal;
@@ -531,8 +547,7 @@
     text-shadow: 0 4px 24px rgba(0,0,0,0.7);
     line-height: 1;
     margin: 0 0 10px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.3s forwards;
+    animation: fadeUp 0.6s 0.3s both;
   }
   .hero-slogan {
     font-family: 'Barlow Condensed', sans-serif;
@@ -543,8 +558,7 @@
     color: var(--gold);
     text-shadow: 0 2px 12px rgba(0,0,0,0.8);
     margin: 0 0 8px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.45s forwards;
+    animation: fadeUp 0.6s 0.45s both;
   }
 
   .hero-sub {
@@ -554,8 +568,7 @@
     line-height: 1.6;
     color: var(--muted);
     text-shadow: 0 2px 12px rgba(0,0,0,0.8);
-    opacity: 0;
-    animation: fadeUp 0.8s 0.6s forwards;
+    animation: fadeUp 0.6s 0.6s both;
   }
 
   .hero-actions {
@@ -563,8 +576,7 @@
     display: flex;
     align-items: center;
     gap: 32px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.8s forwards;
+    animation: fadeUp 0.6s 0.8s both;
   }
 
   .btn-primary {
@@ -634,9 +646,9 @@
   }
   .stat-label {
     font-family: 'Space Mono', monospace;
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.15em;
-    color: var(--muted);
+    color: #c4c9ce;
     text-transform: uppercase;
     margin-top: 4px;
     white-space: nowrap;
@@ -676,8 +688,8 @@
   /* Scroll indicator removed */
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { transform: translateY(16px); }
+    to { transform: translateY(0); }
   }
   @keyframes fadeIn {
     from { opacity: 0; }
@@ -1208,17 +1220,27 @@
     gap: 8px;
     margin-top: 24px;
   }
+  .carousel-dots { gap: 0; }
   .carousel-dot {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .carousel-dot::before {
+    content: "";
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--border);
-    border: none;
-    cursor: pointer;
-    padding: 0;
     transition: background 0.2s, transform 0.2s;
   }
-  .carousel-dot.active {
+  .carousel-dot.active::before {
     background: var(--gold);
     transform: scale(1.3);
   }
@@ -1511,7 +1533,7 @@
     }
     .stat-num { font-size: 22px; }
     .stat--featured .stat-num { font-size: 20px; }
-    .stat-label { font-size: 8px; }
+    .stat-label { font-size: 10px; letter-spacing: 0.08em; }
     .section-header { position: relative; }
     .carousel-arrows {
       align-self: flex-start;
@@ -1561,7 +1583,7 @@
 
 <nav id="nav">
   <a href="index.html" class="logo" aria-label="Juan's Auto Detailing - Home">
-    <img src="logo.png" alt="Juan's Auto Detailing Logo" class="logo-img">
+    <img src="logo.webp" alt="Juan's Auto Detailing Logo" class="logo-img" width="78" height="52">
   </a>
   <ul class="nav-links">
     <li><a href="index.html" style="color:var(--gold);">Home</a></li>
@@ -1602,26 +1624,27 @@
   </div>
 </div>
 
+<main id="main">
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-slideshow" id="heroSlideshow">
-    <div class="hero-slide active" style="background-image: url('auto-detailing-door-jamb-box-elder-county.webp');"></div>
-    <div class="hero-slide" style="background-image: url('lamborghini-huracan-steering-wheel-interior-detail-box-elder-county.webp');"></div>
-    <div class="hero-slide" style="background-image: url('jeep-steering-wheel-interior-detail-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('lamborghini-huracan-rear-wing-detail-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('interior-detail-steam-clean-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('lamborghini-huracan-wheel-detail-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('dodge-challenger-pressure-wash-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('dodge-challenger-wheel-cleaning-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('dodge-challenger-paint-wipe-down-tremonton-utah.webp');"></div>
-    <div class="hero-slide" style="background-image: url('car-interior-vacuum-detail-box-elder-county.webp');"></div>
-    <div class="hero-slide" style="background-image: url('dodge-challenger-exterior-hood-detail-box-elder-county.webp');"></div>
-    <div class="hero-slide" style="background-image: url('jeep-interior-clean-detail-box-elder-county.webp');"></div>
-    <div class="hero-slide" style="background-image: url('dodge-challenger-rear-window-detail-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('ford-interior-detail-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('dodge-challenger-rim-scrub-box-elder-county-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('jeep-detail-window-cleaning-tremonton-ut.webp');"></div>
-    <div class="hero-slide" style="background-image: url('jeep-interior-detailing-box-elder-county-ut.webp');"></div>
+    <div class="hero-slide active hero-slide--first"><img class="hero-first-img" src="hero-door-jamb-1280.webp" srcset="hero-door-jamb-800.webp 800w, hero-door-jamb-1280.webp 1280w, auto-detailing-door-jamb-box-elder-county.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="hero-slide" data-bg="lamborghini-huracan-steering-wheel-interior-detail-box-elder-county.webp"></div>
+    <div class="hero-slide" data-bg="jeep-steering-wheel-interior-detail-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="lamborghini-huracan-rear-wing-detail-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="interior-detail-steam-clean-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="lamborghini-huracan-wheel-detail-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="dodge-challenger-pressure-wash-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="dodge-challenger-wheel-cleaning-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="dodge-challenger-paint-wipe-down-tremonton-utah.webp"></div>
+    <div class="hero-slide" data-bg="car-interior-vacuum-detail-box-elder-county.webp"></div>
+    <div class="hero-slide" data-bg="dodge-challenger-exterior-hood-detail-box-elder-county.webp"></div>
+    <div class="hero-slide" data-bg="jeep-interior-clean-detail-box-elder-county.webp"></div>
+    <div class="hero-slide" data-bg="dodge-challenger-rear-window-detail-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="ford-interior-detail-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="dodge-challenger-rim-scrub-box-elder-county-ut.webp"></div>
+    <div class="hero-slide" data-bg="jeep-detail-window-cleaning-tremonton-ut.webp"></div>
+    <div class="hero-slide" data-bg="jeep-interior-detailing-box-elder-county-ut.webp"></div>
   </div>
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
@@ -1682,28 +1705,26 @@
 
   <div class="tv-split">
     <div class="tv-video-wrap">
-      <video class="tv-video" autoplay muted loop playsinline poster="juans-detailing-poster.jpg">
-        <source src="juans-detailing-clip.mp4" type="video/mp4">
-      </video>
+      <video class="tv-video" id="tvVideo" muted loop playsinline preload="none" poster="juans-detailing-poster.webp" width="540" height="960" data-src="juans-detailing-clip.mp4"></video>
     </div>
 
     <div class="tv-reviews">
       <div class="carousel-viewport">
         <div class="carousel-track" id="carouselTrack">
           <div class="testimonial-screenshot">
-            <img src="review-josh-k.jpg" alt="5-star Facebook review from Josh Knickmeier">
+            <img src="review-josh-k.webp" width="720" height="414" loading="lazy" decoding="async" alt="5-star Facebook review from Josh Knickmeier">
           </div>
           <div class="testimonial-screenshot">
-            <img src="review-shawna-c.jpg" alt="5-star Facebook review from Shawna Neddo Chadburn">
+            <img src="review-shawna-c.webp" width="720" height="301" loading="lazy" decoding="async" alt="5-star Facebook review from Shawna Neddo Chadburn">
           </div>
           <div class="testimonial-screenshot">
-            <img src="review-olivia-h.jpg" alt="5-star Facebook review from Olivia Alejandre Holland">
+            <img src="review-olivia-h.webp" width="720" height="269" loading="lazy" decoding="async" alt="5-star Facebook review from Olivia Alejandre Holland">
           </div>
           <div class="testimonial-screenshot">
-            <img src="review-alisa-r.jpg" alt="5-star Facebook review from Alisa Christensen Reiss">
+            <img src="review-alisa-r.webp" width="720" height="341" loading="lazy" decoding="async" alt="5-star Facebook review from Alisa Christensen Reiss">
           </div>
           <div class="testimonial-screenshot">
-            <img src="review-chelsie-p.jpg" alt="5-star Facebook review from Chelsie Poulsen">
+            <img src="review-chelsie-p.webp" width="720" height="242" loading="lazy" decoding="async" alt="5-star Facebook review from Chelsie Poulsen">
           </div>
         </div>
       </div>
@@ -1730,9 +1751,11 @@
   <a href="https://portal.potentianetwork.com/crm/juans-auto-detailing/portal" class="btn-primary" style="display:inline-block; position:relative;">Book Online</a>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo"><img src="logo.png" alt="Juan's Auto Detailing" class="footer-logo-img"></div>
+  <div class="footer-logo"><img src="logo.webp" alt="Juan's Auto Detailing" class="footer-logo-img" width="48" height="32" loading="lazy" decoding="async"></div>
   <ul class="footer-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="services.html">Services</a></li>
@@ -1763,11 +1786,36 @@
   }
   animCursor();
 
+  // Lazy video: attach source when near viewport, after load
+  (function() {
+    const v = document.getElementById('tvVideo');
+    if (!v) return;
+    const attach = () => {
+      if (!v.dataset.src) return;
+      const src = document.createElement('source');
+      src.src = v.dataset.src; src.type = 'video/mp4';
+      delete v.dataset.src; v.appendChild(src); v.load();
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    };
+    const start = () => {
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); attach(); } }, { rootMargin: '200px' });
+        io.observe(v);
+      } else { attach(); }
+    };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  })();
+
   // Hero slideshow
   const heroSlides = document.querySelectorAll('.hero-slide');
   let currentSlide = 0;
   if (heroSlides.length > 1) {
+    const loadBg = (el) => { if (el && el.dataset.bg) { el.style.backgroundImage = "url('" + el.dataset.bg + "')"; delete el.dataset.bg; } };
+    // Pre-warm the next slide ~1s before it turns
+    setTimeout(() => loadBg(heroSlides[1]), 4000);
     setInterval(() => {
+      loadBg(heroSlides[(currentSlide + 1) % heroSlides.length]);
+      setTimeout(() => loadBg(heroSlides[(currentSlide + 2) % heroSlides.length]), 3900);
       heroSlides[currentSlide].classList.remove('active');
       currentSlide = (currentSlide + 1) % heroSlides.length;
       heroSlides[currentSlide].classList.add('active');
