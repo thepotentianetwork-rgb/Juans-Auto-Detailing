@@ -1,0 +1,147 @@
+/* Winter drop-off notice — matches Juan's black / silver site style. */
+.winter-notice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 8, 8, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.winter-notice-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: #111113;
+  border: 1px solid #2a2a2e;
+  padding: 40px 36px 36px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  color: #f0ede8;
+}
+
+.winter-notice-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: #7a7870;
+  font-size: 28px;
+  line-height: 1;
+  cursor: none;
+  transition: color 0.2s;
+}
+
+.winter-notice-close:hover,
+.winter-notice-close:focus-visible {
+  color: #e2e6e9;
+  outline: none;
+}
+
+.winter-notice-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b8bec4;
+  margin: 0 0 14px;
+}
+
+.winter-notice-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f0ede8;
+  margin: 0 0 16px;
+}
+
+.winter-notice-body {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #f0ede8;
+  margin: 0 0 16px;
+}
+
+.winter-notice-address {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  color: #7a7870;
+  margin: 0 0 28px;
+}
+
+.winter-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.winter-notice-cta {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: #b8bec4;
+  color: #080808;
+  padding: 16px 28px;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  cursor: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.winter-notice-cta:hover,
+.winter-notice-cta:focus-visible {
+  background: #e2e6e9;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.winter-notice-dismiss {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a7870;
+  background: transparent;
+  border: none;
+  padding: 8px 0;
+  cursor: none;
+  transition: color 0.2s;
+}
+
+.winter-notice-dismiss:hover,
+.winter-notice-dismiss:focus-visible {
+  color: #e2e6e9;
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .winter-notice-overlay { padding: 16px; align-items: flex-end; }
+  .winter-notice-card { padding: 32px 22px 24px; }
+  .winter-notice-title { font-size: 26px; }
+  .winter-notice-cta { width: 100%; text-align: center; }
+  .winter-notice-close,
+  .winter-notice-cta,
+  .winter-notice-dismiss { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-notice-cta { transition: none; }
+}
