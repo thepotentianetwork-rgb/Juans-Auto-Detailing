@@ -4,7 +4,7 @@
   var STORAGE_KEY = "juans-winter-dropoff-notice-v1";
   var DISMISS_MS = 3 * 24 * 60 * 60 * 1000;
   var BOOK_URL = "https://portal.potentianetwork.com/crm/juans-auto-detailing/portal";
-  var ADDRESS = "900 W Main St #20, Tremonton, UT 84337";
+  var DROPOFF_NOTE = "Drop-off in Tremonton, UT. Juan will confirm and send you the exact address after you book.";
 
   function dismissed() {
     try {
@@ -35,7 +35,7 @@
       '<p class="winter-notice-kicker">Winter update</p>' +
       '<h2 class="winter-notice-title" id="winterNoticeTitle">Drop-off only this season</h2>' +
       '<p class="winter-notice-body" id="winterNoticeBody">From now through the cold season, we&rsquo;re doing drop-off service only &mdash; no mobile detailing for now. Book your drop-off below!</p>' +
-      '<p class="winter-notice-address">Drop-off: ' + ADDRESS + "</p>" +
+      '<p class="winter-notice-address">' + DROPOFF_NOTE + "</p>" +
       '<div class="winter-notice-actions">' +
         '<a class="winter-notice-cta" href="' + BOOK_URL + '">Book your drop-off</a>' +
         '<button type="button" class="winter-notice-dismiss">Got it</button>' +
